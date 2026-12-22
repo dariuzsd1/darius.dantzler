@@ -48,4 +48,8 @@
     <loc>https://darius-dantzler.vercel.app/Project.html?id=intern-reimbursement-tracker</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://darius-dantzler.vercel.app/Quotes.html</loc>
+    <priority>0.4</priority>
+  </url>
 </urlset>
