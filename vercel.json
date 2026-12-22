@@ -115,12 +115,12 @@
     },
     {
       "source": "/cv",
-      "destination": "/assets/darius-dantzler-cv.pdf",
+      "destination": "/assets/darius-dantzler-cv.pdf?v=2026-12",
       "permanent": false
     },
     {
       "source": "/resume",
-      "destination": "/assets/darius-dantzler-cv.pdf",
+      "destination": "/assets/darius-dantzler-cv.pdf?v=2026-12",
       "permanent": false
     }
   ]

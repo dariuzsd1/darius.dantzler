@@ -142,6 +142,7 @@ a:hover{color:var(--dds-color-ink)}
   </footer>
 </div>
 
+<script src="record-i18n.js"></script>
 <script>
 
 /* ================= DATA =================
@@ -204,6 +205,12 @@ function fig(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="fig">$1</s
 
 const holder=document.getElementById('plaques');
 
+/* translations live in record-i18n.js; line order matches flat() */
+function flat(id){ const e=education.find(x=>x.id===id); return [e.program,e.intro].concat(...e.sections.map(s=>[s.h,...s.items])); }
+function paint(){ paintRecord(holder,flat,fig); }
+document.addEventListener('DOMContentLoaded',paint);
+window.addEventListener('ddslangchange',paint);
+
 education.forEach(e=>{
   const inProgress = /progress|current|ongoing/i.test(e.status||"");
   const art=document.createElement('article');
@@ -211,9 +218,10 @@ education.forEach(e=>{
   art.style.setProperty('--brand', e.brand);
 
   const badge = inProgress ? '<span class="pl-badge" data-i18n="ed.inprogress">'+T('ed.inprogress','In progress')+'</span>' : '';
+  let n=2;   // lines 0 and 1 are the program and intro
   const secs = e.sections.map(s=>
-    '<div class="sec"><div class="sec-h">'+esc(s.h)+'</div><ul>'+
-      s.items.map(i=>'<li>'+fig(i)+'</li>').join('')+
+    '<div class="sec"><div class="sec-h" data-tr="'+e.id+'.'+(n++)+'">'+esc(s.h)+'</div><ul>'+
+      s.items.map(i=>'<li data-tr="'+e.id+'.'+(n++)+'">'+fig(i)+'</li>').join('')+
     '</ul></div>').join('');
 
   art.innerHTML=
@@ -225,8 +233,8 @@ education.forEach(e=>{
     '<div class="pl-body">'+
       '<div class="pl-dates"><span>'+esc(e.start)+' &ndash; '+esc(e.end)+'</span>'+badge+'</div>'+
       '<h2 class="pl-inst">'+esc(e.institution)+'</h2>'+
-      '<div class="pl-prog">'+esc(e.program)+'</div>'+
-      '<p class="pl-intro">'+fig(e.intro)+'</p>'+
+      '<div class="pl-prog" data-tr="'+e.id+'.0">'+esc(e.program)+'</div>'+
+      '<p class="pl-intro" data-tr="'+e.id+'.1">'+fig(e.intro)+'</p>'+
       '<div class="pl-actions">'+
         '<button class="more-toggle" type="button" aria-expanded="false" aria-controls="d-'+e.id+'">'+
           '<span class="txt-more" data-i18n="ed.moredetail">'+T('ed.moredetail','More detail')+'</span><span class="txt-less" data-i18n="ed.less">'+T('ed.less','Less')+'</span>'+

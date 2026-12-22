@@ -167,20 +167,21 @@ a:hover{color:var(--dds-color-ink)}
     <div class="cv-modal-bar">
       <span class="cv-modal-title">Darius Dantzler · CV</span>
       <div class="cv-modal-actions">
-        <a class="dds-button dds-button--outline" href="assets/darius-dantzler-cv.pdf" target="_blank" rel="noopener">Open in tab</a>
-        <a class="dds-button dds-button--outline" href="assets/darius-dantzler-cv.pdf" download>Download</a>
+        <a class="dds-button dds-button--outline" href="assets/darius-dantzler-cv.pdf?v=2026-12" target="_blank" rel="noopener">Open in tab</a>
+        <a class="dds-button dds-button--outline" href="assets/darius-dantzler-cv.pdf?v=2026-12" download>Download</a>
         <button class="cv-modal-close" type="button" data-cv-close aria-label="Close CV viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
-    <object class="cv-modal-frame" data="assets/darius-dantzler-cv.pdf" type="application/pdf">
+    <object class="cv-modal-frame" data="assets/darius-dantzler-cv.pdf?v=2026-12" type="application/pdf">
       <div class="cv-modal-fallback">
         <p>Your browser can't preview PDFs inline.</p>
-        <a class="dds-button dds-button--solid" href="assets/darius-dantzler-cv.pdf" download>Download the CV</a>
+        <a class="dds-button dds-button--solid" href="assets/darius-dantzler-cv.pdf?v=2026-12" download>Download the CV</a>
       </div>
     </object>
   </div>
 </div>
 
+<script src="record-i18n.js"></script>
 <script>
 
 /* ================= DATA (the real record) =================
@@ -293,7 +294,7 @@ ordered.forEach(e=>{
   entry.className='entry'+(isCurrent?' current':'')+(e.feat?' featured':'');
 
   const endHTML = isCurrent
-    ? '<span class="now-tag">'+esc(e.end)+'</span>'
+    ? '<span class="now-tag" data-tr-now>'+esc(e.end)+'</span>'
     : esc(e.end);
   const locHTML = e.location ? '<span class="loc">'+esc(e.location)+'</span>' : '';
   const featHTML = e.feat ? '<span class="feat-tag" data-i18n="ex.keyrole">'+T('ex.keyrole','Key role')+'</span>' : '';
@@ -301,9 +302,9 @@ ordered.forEach(e=>{
   let html =
     '<span class="marker" aria-hidden="true"></span>'+
     '<div class="dates">'+featHTML+esc(e.start)+' &ndash; '+endHTML+locHTML+'</div>'+
-    '<h2>'+esc(e.role)+'</h2>'+
+    '<h2 data-tr="'+e.id+'.0">'+esc(e.role)+'</h2>'+
     '<div class="org"><strong>'+esc(e.org)+'</strong></div>'+
-    '<p class="summary">'+fig(e.summary)+'</p>';
+    '<p class="summary" data-tr="'+e.id+'.1">'+fig(e.summary)+'</p>';
 
   if(hasHl){
     const hlId='hl-'+e.id;
@@ -313,7 +314,7 @@ ordered.forEach(e=>{
         '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'+
       '</button>'+
       '<div class="highlights" id="'+hlId+'"><ul>'+
-        e.highlights.map(h=>'<li>'+fig(h)+'</li>').join('')+
+        e.highlights.map((h,i)=>'<li data-tr="'+e.id+'.'+(i+2)+'">'+fig(h)+'</li>').join('')+
       '</ul></div>';
   }
 
@@ -330,6 +331,16 @@ ordered.forEach(e=>{
     });
   }
 });
+/* translations live in record-i18n.js; line order matches flat() */
+function flat(id){ const e=experience.find(x=>x.id===id); return [e.role,e.summary].concat(e.highlights||[]); }
+function paint(){
+  paintRecord(tl,flat,fig);
+  const d=RECORD_I18N[window.ddsI18n?ddsI18n.lang:'en'];
+  tl.querySelectorAll('[data-tr-now]').forEach(el=>{ el.textContent=(d&&d.present)||'Present'; });
+}
+document.addEventListener('DOMContentLoaded',paint);
+window.addEventListener('ddslangchange',paint);
+
 const cvModal=document.getElementById('cvModal');
 let cvReturnFocus=null;
 function cvStops(){ return [...cvModal.querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.offsetParent!==null); }
