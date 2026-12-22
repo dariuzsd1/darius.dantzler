@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chronology · Darius Dantzler</title>
-<meta name="description" content="The chronology page is being rebuilt. The timeline is half written and the photographs are not in yet.">
+<meta name="description" content="The chronology is being rebuilt a chapter at a time. First one in: Moscow, 2019.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://darius-dantzler.vercel.app/Chronology.html">
 <link rel="stylesheet" href="styles.css">
+<script src="./nsliy-photos.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -38,7 +39,7 @@ a{color:var(--dds-color-ink);text-decoration:none}
 .crumb a:hover{color:var(--dds-color-ink);border-bottom-color:var(--dds-color-accent)}
 .kick{background:var(--dds-color-accent);color:var(--dds-color-ink);padding:3px 8px;border-radius:3px}
 
-.wip-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;padding:8px 0 90px}
+.wip-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;padding:8px 24px 90px}
 h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-height:1.06;font-size:clamp(2.1rem,4.6vw,3.2rem);margin:0;text-wrap:balance}
 .dek{font-size:1.1rem;line-height:1.62;color:rgba(20,20,20,.78);max-width:52ch;margin:20px 0 0}
 
@@ -52,6 +53,24 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
 .backbtn:hover{background:var(--dds-color-ink);color:var(--dds-color-bone);border-color:var(--dds-color-ink)}
 .backbtn:focus-visible{outline:2px solid var(--dds-color-accent);outline-offset:3px}
 .backbtn svg{width:15px;height:15px}
+
+.dek .inl{border-bottom:2px solid var(--dds-color-accent)}
+
+/* ---- finished chapter ---- */
+.chapter{border-top:1px solid rgba(20,20,20,.12);padding:72px 24px 90px;scroll-margin-top:70px}
+.c-year{font-family:var(--dds-font-mono);font-size:.8rem;letter-spacing:.14em;display:inline-block;padding:5px 12px;background:var(--dds-color-accent);border:1px solid rgba(20,20,20,.2)}
+.c-title{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;margin:20px 0 0}
+.c-place{margin-top:12px;font-family:var(--dds-font-mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:rgba(20,20,20,.6)}
+.c-body{margin:18px 0 0;font-size:1.12rem;line-height:1.62;color:rgba(20,20,20,.86);max-width:620px}
+.strip{--h:clamp(280px,42vw,400px);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;margin:40px 0 0;padding:6px 6px 18px}
+.strip figure{flex:0 0 auto;width:min(calc(var(--h)*var(--r)),80vw);margin:0;scroll-snap-align:start}
+.strip .photo-btn{height:var(--h)}
+.strip figcaption{margin-top:12px;font-size:.95rem;line-height:1.45;color:rgba(20,20,20,.72)}
+.strip-ctrls{display:flex;gap:12px;margin-top:10px}
+.strip-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(20,20,20,.2);background:transparent;color:var(--dds-color-ink);font-size:1.1rem;cursor:pointer}
+.strip-btn:hover:not(:disabled){background:var(--dds-color-ink);color:var(--dds-color-bone)}
+.strip-btn:focus-visible{outline:2px solid var(--dds-color-accent);outline-offset:3px}
+.strip-btn:disabled{opacity:.3;cursor:default}
 
 /* ---- construction scene ---- */
 .scene{width:100%;height:auto;display:block;overflow:visible}
@@ -98,20 +117,20 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
 
 <div class="wrap">
   <header class="wip-head container">
-    <div class="crumb"><a href="Personal.html" data-i18n="crumb.personal">Personal</a> <span>/</span> <span class="kick" data-i18n="card.chronology.title">Chronology</span></div>
+    <div class="crumb"><a href="Personal.html" data-i18n="crumb.personal">Personal</a> <span>/</span> <span class="kick" data-i18n="card.chrono.title">Chronology</span></div>
   </header>
 
   <div class="container wip-main">
     <div>
       <h1>The story so far is still being written</h1>
-      <p class="dek">This page went up before it was ready. Five chapters are written and the rest is scaffolding, so I have taken it down rather than show you notes I left for myself. It comes back when it reads like something worth your time.</p>
+      <p class="dek">This page went up before it was ready, so I took it down rather than show you notes I left for myself. One chapter is back, with its photographs: <a class="inl" href="#moscow">Moscow, 2019</a>. The rest return when they read like something worth your time.</p>
 
       <div class="waiting">
         <div class="waiting-t">What it is waiting on</div>
         <ul>
           <li><span>→</span><span>The opening chapter, on where this all started</span></li>
           <li><span>→</span><span>The closing chapter, on where it is heading</span></li>
-          <li><span>→</span><span>Photographs, because a timeline told in captions is not a timeline</span></li>
+          <li><span>→</span><span>Photographs for the other chapters, because a timeline told in captions is not a timeline</span></li>
         </ul>
       </div>
 
@@ -183,7 +202,37 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
       </g>
     </svg>
   </div>
+
+  <section class="chapter container" id="moscow" aria-labelledby="moscow-t">
+    <span class="c-year">2019</span>
+    <h2 class="c-title" id="moscow-t">A summer in Russian</h2>
+    <div class="c-place">NSLI for Youth · Moscow, Russia</div>
+    <p class="c-body">Roughly six weeks of Russian immersion in Moscow, on a U.S. Department of State scholarship. The photos start in Red Square and end with a class presentation on where Muscovites spend their weekends: the park, the dacha, or home.</p>
+    <div class="strip" id="strip" role="group" aria-label="Photos from Moscow, 2019"></div>
+    <div class="strip-ctrls">
+      <button class="strip-btn" id="stripPrev" type="button" aria-label="Scroll photos back">←</button>
+      <button class="strip-btn" id="stripNext" type="button" aria-label="Scroll photos forward">→</button>
+    </div>
+  </section>
 </div>
+
+<script>
+(function(){
+  const strip=document.getElementById('strip'), prev=document.getElementById('stripPrev'), next=document.getElementById('stripNext');
+  window.NSLIY_PHOTOS.forEach((p,i)=>strip.appendChild(window.nsliyFigure(i)));
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const go=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:calm.matches?'auto':'smooth'});
+  prev.addEventListener('click',()=>go(-1));
+  next.addEventListener('click',()=>go(1));
+  const update=()=>{
+    prev.disabled=strip.scrollLeft<=8;
+    next.disabled=strip.scrollLeft>=strip.scrollWidth-strip.clientWidth-8;
+  };
+  strip.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
 
 <div id="site-footer"></div>
 
