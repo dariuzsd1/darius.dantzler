@@ -128,6 +128,7 @@ a{color:var(--dds-color-ink);text-decoration:none}
 /* ================= DATA =================
    Shape: { text, author, authorKey?, source }
    Every public quote needs a source that was actually checked; no source, no card.
+   Things said to Darius in person carry the place and date instead.
    Family quotes have none, so source is "". authorKey translates the author.
    Quotes stay in the language they were said in. */
 const QUOTES = [
@@ -136,6 +137,7 @@ const QUOTES = [
   { text:"Never tell people how to do things. Tell them what to do, and they will surprise you with their ingenuity.", author:"General George S. Patton", source:"War As I Knew It, 1947" },
   { text:"Never get used to mediocrity.", author:"Uncle Vinay", source:"" },
   { text:"My advice to other disabled people would be, concentrate on things your disability doesn't prevent you doing well, and don't regret the things it interferes with. Don't be disabled in spirit, as well as physically.", author:"Stephen Hawking", source:"The New York Times, May 2011" },
+  { text:"We all have an excuse to stop, but we are measured by how long we continue without stopping.", author:"Assaf Shaked", source:"Homme de Fer station, Strasbourg, August 2026" },
   { text:"True humility is the only antidote to shame.", author:"Uncle Iroh", source:"Avatar: The Last Airbender, \u201CBitter Work\u201D" },
   { text:"If you have one foot in the past, and one foot in the future, then you are pissing all over today.", author:"My grandfather", authorKey:"quotes.grandfather", source:"" },
   { text:"Every day above ground is a great day.", author:"Pitbull", source:"\u201CTime of Our Lives\u201D, 2014" }
