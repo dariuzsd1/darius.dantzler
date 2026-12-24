@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chronology · Darius Dantzler</title>
-<meta name="description" content="The chronology is being rebuilt a chapter at a time. First one in: Moscow, 2019.">
+<meta name="description" content="The chronology is being rebuilt a chapter at a time. In so far: Moscow, 2019, and Stuttgart, 2019 to 2023.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://darius-dantzler.vercel.app/Chronology.html">
 <link rel="stylesheet" href="styles.css">
-<script src="./nsliy-photos.js"></script>
+<script src="./photos.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -67,6 +67,7 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
 .strip .photo-btn{height:var(--h)}
 .strip figcaption{margin-top:12px;font-size:.95rem;line-height:1.45;color:rgba(20,20,20,.72)}
 .strip-ctrls{display:flex;gap:12px;margin-top:10px}
+.strip-ctrls[hidden]{display:none}
 .strip-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(20,20,20,.2);background:transparent;color:var(--dds-color-ink);font-size:1.1rem;cursor:pointer}
 .strip-btn:hover:not(:disabled){background:var(--dds-color-ink);color:var(--dds-color-bone)}
 .strip-btn:focus-visible{outline:2px solid var(--dds-color-accent);outline-offset:3px}
@@ -123,7 +124,7 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
   <div class="container wip-main">
     <div>
       <h1 data-i18n="wip.title">The story so far is still being written</h1>
-      <p class="dek" data-i18n="wip.dek" data-i18n-html>This page went up before it was ready, so I took it down rather than show you notes I left for myself. One chapter is back, with its photographs: <a class="inl" href="#moscow">Moscow, 2019</a>. The rest return when they read like something worth your time.</p>
+      <p class="dek" data-i18n="wip.dek" data-i18n-html>This page went up before it was ready, so I took it down rather than show you notes I left for myself. Two chapters are back, with their photographs: <a class="inl" href="#moscow">Moscow, 2019</a> and <a class="inl" href="#stuttgart">Stuttgart, 2019 to 2023</a>. The rest return when they read like something worth your time.</p>
 
       <div class="waiting">
         <div class="waiting-t" data-i18n="wip.waiting">What it is waiting on</div>
@@ -208,18 +209,30 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
     <h2 class="c-title" id="moscow-t" data-i18n="msk.t">A summer in Russian</h2>
     <div class="c-place" data-i18n="msk.place">NSLI for Youth · Moscow, Russia</div>
     <p class="c-body" data-i18n="msk.b">Roughly six weeks of Russian immersion in Moscow, on a U.S. Department of State scholarship. The photos start in Red Square and end with a class presentation on where Muscovites spend their weekends: the park, the dacha, or home.</p>
-    <div class="strip" id="strip" role="group" aria-label="Photos from Moscow, 2019"></div>
+    <div class="strip" data-set="nsliy" data-label="msk.strip" role="group" aria-label="Photos from Moscow, 2019"></div>
     <div class="strip-ctrls">
-      <button class="strip-btn" id="stripPrev" type="button" aria-label="Scroll photos back">←</button>
-      <button class="strip-btn" id="stripNext" type="button" aria-label="Scroll photos forward">→</button>
+      <button class="strip-btn" type="button" aria-label="Scroll photos back">←</button>
+      <button class="strip-btn" type="button" aria-label="Scroll photos forward">→</button>
+    </div>
+  </section>
+
+  <section class="chapter container" id="stuttgart" aria-labelledby="stuttgart-t">
+    <span class="c-year">2019&ndash;2023</span>
+    <h2 class="c-title" id="stuttgart-t" data-i18n="ch.t2">Political science, then law</h2>
+    <div class="c-place" data-i18n="umgc.place">University of Maryland Global Campus · Stuttgart, Germany</div>
+    <p class="c-body" data-i18n="ch.b2">A B.S. in Political Science and Business Law. This is where an interest in how rules get made, and who they protect, turned into something I wanted to build a career on.</p>
+    <div class="strip" data-set="umgc" data-label="umgc.strip" role="group" aria-label="Commencement photos, 2023"></div>
+    <div class="strip-ctrls">
+      <button class="strip-btn" type="button" aria-label="Scroll photos back">←</button>
+      <button class="strip-btn" type="button" aria-label="Scroll photos forward">→</button>
     </div>
   </section>
 </div>
 
 <script>
-(function(){
-  const strip=document.getElementById('strip'), prev=document.getElementById('stripPrev'), next=document.getElementById('stripNext');
-  window.NSLIY_PHOTOS.forEach((p,i)=>strip.appendChild(window.nsliyFigure(i)));
+document.querySelectorAll('.chapter').forEach(ch=>{
+  const strip=ch.querySelector('.strip'), [prev,next]=ch.querySelectorAll('.strip-btn');
+  window.PHOTO_SETS[strip.dataset.set].forEach((p,i)=>strip.appendChild(window.photoFigure(strip.dataset.set,i)));
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
   const go=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:calm.matches?'auto':'smooth'});
   prev.addEventListener('click',()=>go(-1));
@@ -227,15 +240,16 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
   const update=()=>{
     prev.disabled=strip.scrollLeft<=8;
     next.disabled=strip.scrollLeft>=strip.scrollWidth-strip.clientWidth-8;
+    strip.nextElementSibling.hidden=prev.disabled&&next.disabled;
   };
   strip.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   update();
-  const labels=[[strip,'msk.strip'],[prev,'msk.prev'],[next,'msk.next']].map(([el,k])=>[el,k,el.getAttribute('aria-label')]);
+  const labels=[[strip,strip.dataset.label],[prev,'msk.prev'],[next,'msk.next']].map(([el,k])=>[el,k,el.getAttribute('aria-label')]);
   const relabel=()=>labels.forEach(([el,k,en])=>el.setAttribute('aria-label',(window.ddsI18n&&window.ddsI18n.t(k))||en));
   document.addEventListener('DOMContentLoaded',relabel);
   window.addEventListener('ddslangchange',relabel);
-})();
+});
 </script>
 
 <div id="site-footer"></div>

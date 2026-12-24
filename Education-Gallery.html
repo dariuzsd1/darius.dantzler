@@ -19,7 +19,7 @@
 <link rel="canonical" href="https://darius-dantzler.vercel.app/Education-Gallery.html">
 <link rel="stylesheet" href="styles.css">
 <script src="./image-slot.js"></script>
-<script src="./nsliy-photos.js"></script>
+<script src="./photos.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -107,10 +107,10 @@ const SCHOOLS = {
     slots:["Factory 2026: NodeSpace pitch","NodeSpace team","Robotics competition","Lunar habitat simulation","Intercultural event","'Why Space Matters' podcast"] },
   umgc: { name:"University of Maryland Global Campus", brand:"#c8102e", logo:"assets/edu/umgc-wordmark-t.png", medallion:"assets/edu/umgc-seal.png",
     sub:"Stuttgart, Germany. 2019 to 2023.",
-    slots:["Campus in Stuttgart","Commencement","Thesis presentation","Study group","Around campus","Graduation day"] },
+    photos: window.PHOTO_SETS.umgc },
   nsliy: { name:"NSLI for Youth", brand:"#00a3c4", logo:"assets/edu/nsliy-t.png", medallion:"",
     sub:"U.S. Department of State. Russian immersion, Moscow, 2019.",
-    photos: window.NSLIY_PHOTOS },
+    photos: window.PHOTO_SETS.nsliy },
   stcharles: { name:"St. Charles High School", brand:"#17693a", logo:"assets/edu/stcharles-crest-t.png", medallion:"",
     sub:"Waldorf, Maryland. 2015 to 2019.",
     slots:["Model United Nations","Mock Trial","We the People: Congress visit","Graduation","With classmates","Awards night"] }
@@ -141,7 +141,7 @@ document.getElementById('flagWm').src = s.logo;
 const grid = document.getElementById('grid');
 if(s.photos){
   grid.classList.add('photos');
-  s.photos.forEach((p,i)=>grid.appendChild(window.nsliyFigure(i)));
+  s.photos.forEach((p,i)=>grid.appendChild(window.photoFigure(key,i)));
 }
 (s.slots||[]).forEach((label,i)=>{
   const fig=document.createElement('figure'); fig.className='tile';

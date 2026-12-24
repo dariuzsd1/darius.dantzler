@@ -4,7 +4,7 @@ Allow: /
 # Under construction until the real content lands
 Disallow: /Chronology.html
 
-# Only the NSLI-Y gallery has photos; the other three are still empty
+# NSLI-Y and UMGC have photos; the other two are still empty
 Disallow: /Education-Gallery.html
 
 Sitemap: https://darius-dantzler.vercel.app/sitemap.xml
