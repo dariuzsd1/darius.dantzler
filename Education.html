@@ -100,6 +100,13 @@ a:hover{color:var(--dds-color-ink)}
 .gallery-btn:hover{background:var(--dds-color-ink);color:var(--dds-color-bone);border-color:var(--dds-color-ink)}
 .gallery-btn svg{width:15px;height:15px}
 
+.paper{margin-top:20px;max-width:660px;padding:16px 18px;border:1px solid rgba(20,20,20,.16);border-radius:10px;background:rgba(255,255,255,.5)}
+.paper-k{font-family:var(--dds-font-mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(20,20,20,.6)}
+.paper-t{font-family:var(--dds-font-serif);font-weight:600;font-size:1.08rem;line-height:1.35;margin:7px 0 12px}
+.paper-cite{margin:16px 0 10px;padding-top:12px;border-top:1px solid rgba(20,20,20,.12)}
+.paper-cite p{margin:6px 0 0;font-size:.9rem;line-height:1.5;color:rgba(20,20,20,.8);overflow-wrap:anywhere}
+.gallery-btn:focus-visible{outline:2px solid var(--dds-color-accent);outline-offset:3px}
+
 .pl-detail{overflow:hidden;max-height:0;transition:max-height .3s ease}
 .sec{margin-top:18px}
 .sec:first-child{margin-top:20px}
@@ -146,13 +153,17 @@ a:hover{color:var(--dds-color-ink)}
 <script>
 
 /* ================= DATA =================
-   { id, brand(hoist color), status, start, end, institution, program, logo, medallion, gallery, intro, sections:[{h,items:[]}] }
+   { id, brand(hoist color), status, start, end, institution, program, logo, medallion, gallery, intro, paper, sections:[{h,items:[]}] }
+   paper: { file (in assets/papers), title, cite (title in APA sentence case), year, kind } builds the PDF link and an APA citation.
    Wrap impressive figures in [[ ]] to highlight them. */
 const education = [
   { id:"ed1", brand:"#14315f", status:"Complete", start:"2025", end:"2026",
     institution:"International Space University", program:"M.S. Space Studies: Space Business, Policy & Entrepreneurship",
     logo:"assets/edu/isu-wordmark-t.png", medallion:"assets/edu/isu-patch.png", gallery:"isu", wm:"left: 227px; top: 73px; width: 301px; height: 157px; position: absolute",
     intro:"A graduate program in space business, policy, and entrepreneurship, split across hands-on ventures, policy research, and technical projects.",
+    paper:{ file:"rhetoric-vs-reality.pdf", year:"2026", kind:"Master\u2019s research project, International Space University",
+      title:"Rhetoric vs. Reality: A Comparative Analysis of Global Space Sustainability Definitions and Compliance",
+      cite:"Rhetoric vs. reality: A comparative analysis of global space sustainability definitions and compliance" },
     sections:[
       { h:"Ventures & leadership", items:[
         "Founded [[NodeSpace]], a student venture for ITU radiofrequency spectrum rights, and pitched it to [[300+ investors]] and space professionals at Factory 2026.",
@@ -211,6 +222,16 @@ function paint(){ paintRecord(holder,flat,fig); }
 document.addEventListener('DOMContentLoaded',paint);
 window.addEventListener('ddslangchange',paint);
 
+function paperCard(p){
+  const url='https://darius-dantzler.vercel.app/assets/papers/'+p.file;
+  return '<div class="paper"><div class="paper-k"><span data-i18n="ed.paper">'+T('ed.paper','Research paper')+'</span> · '+p.year+'</div>'+
+    '<div class="paper-t">'+esc(p.title)+'</div>'+
+    '<a class="gallery-btn" href="assets/papers/'+p.file+'" target="_blank" rel="noopener"><span data-i18n="ed.readpdf">'+T('ed.readpdf','Read the PDF')+'</span></a>'+
+    '<div class="paper-cite"><div class="paper-k" data-i18n="ed.cite">'+T('ed.cite','Cite this paper (APA)')+'</div>'+
+    '<p class="cite-text">Dantzler, D. C. ('+p.year+'). <em>'+esc(p.cite)+'</em> ['+esc(p.kind)+']. '+url+'</p></div>'+
+    '<button class="gallery-btn copy-cite" type="button"><span aria-live="polite" data-i18n="ed.copycite">'+T('ed.copycite','Copy citation')+'</span></button></div>';
+}
+
 education.forEach(e=>{
   const inProgress = /progress|current|ongoing/i.test(e.status||"");
   const art=document.createElement('article');
@@ -245,10 +266,19 @@ education.forEach(e=>{
           '<span data-i18n="ed.gallery">'+T('ed.gallery','Photo gallery')+'</span>'+
         '</a>' : '')+
       '</div>'+
+      (e.paper ? paperCard(e.paper) : '')+
       '<div class="pl-detail" id="d-'+e.id+'">'+secs+'</div>'+
     '</div>';
 
   holder.appendChild(art);
+
+  const copy=art.querySelector('.copy-cite');
+  if(copy) copy.addEventListener('click',async()=>{
+    const text=art.querySelector('.cite-text'), lbl=copy.firstChild;
+    try{ await navigator.clipboard.writeText(text.textContent); lbl.textContent=T('ed.copied','Copied'); }
+    catch(err){ getSelection().selectAllChildren(text); return; }   // blocked: select it so Ctrl+C works
+    setTimeout(()=>{ lbl.textContent=T('ed.copycite','Copy citation'); },2000);
+  });
 
   const btn=art.querySelector('.more-toggle');
   const panel=art.querySelector('.pl-detail');
