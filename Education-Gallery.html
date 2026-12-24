@@ -126,9 +126,10 @@ function paintGallery(){
   document.title = s.name + " · " + gallery;
   document.getElementById('crumbName').textContent = s.name;
   document.getElementById('glTitle').textContent = s.name + " · " + gallery;
-  document.getElementById('glSub').textContent = s.sub;
+  document.getElementById('glSub').textContent = T('gl.sub.'+key, s.sub);
 }
 paintGallery();
+document.addEventListener('DOMContentLoaded', paintGallery);
 window.addEventListener('ddslangchange', paintGallery);
 
 const flag = document.getElementById('flag');

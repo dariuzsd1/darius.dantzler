@@ -1,19 +1,20 @@
 /* nsliy-photos.js: the NSLI-Y Moscow photos, 2019, and the full-size viewer.
    Used by Education-Gallery.html and Chronology.html. To add one, put
-   name.jpg (1600px long edge) and name-sm.jpg (800px) in assets/nsliy. */
+   name.jpg (1600px long edge) and name-sm.jpg (800px) in assets/nsliy.
+   caption and alt are English; de, fr and es are [caption, alt]. */
 window.NSLIY_PHOTOS = [
-  {"file": "red-square", "w": 1600, "h": 1202, "caption": "Red Square", "alt": "Selfie on wet cobblestones in Red Square, with St. Basil's Cathedral, the Spasskaya Tower and Lenin's Mausoleum behind"},
-  {"file": "st-basils", "w": 1200, "h": 1600, "caption": "St. Basil's Cathedral", "alt": "Crouching on the painted lines of Red Square in aviator sunglasses, St. Basil's Cathedral behind"},
-  {"file": "marigolds", "w": 1600, "h": 1200, "caption": "Marigolds by the State Historical Museum", "alt": "Orange marigolds in focus, with a Kremlin tower and the red State Historical Museum blurred behind"},
-  {"file": "bolshoi", "w": 1200, "h": 1600, "caption": "The Bolshoi Theatre", "alt": "Standing in the square in front of the white columns of the Bolshoi Theatre"},
-  {"file": "peter-the-great", "w": 1200, "h": 1600, "caption": "Peter the Great, on the Moskva", "alt": "The Peter the Great statue, a figure at the wheel of a ship on a tall column, dark against a cloudy sky"},
-  {"file": "red-chair", "w": 1200, "h": 1600, "caption": "A chair built for someone bigger", "alt": "Sitting on a giant red chair in a yellow floral shirt and orange sunglasses, feet well off the ground"},
-  {"file": "painted-gallery", "w": 1200, "h": 1600, "caption": "Inside St. Basil's", "alt": "Sitting at the top of worn stone steps under a vaulted ceiling painted with flowers"},
-  {"file": "vintage-car", "w": 1200, "h": 1600, "caption": "Vintage car, painted Kremlin", "alt": "Laughing with one hand on the door of a black vintage car, in front of a mural of the Kremlin"},
-  {"file": "mushroom", "w": 1200, "h": 1600, "caption": "A very large mushroom", "alt": "Holding up a wild mushroom wider than a hand, in the woods"},
-  {"file": "pine-forest", "w": 1600, "h": 1200, "caption": "Morning in a Pine Forest, Ivan Shishkin", "alt": "Shishkin's painting of a bear and three cubs climbing a fallen pine, in a carved gilt frame"},
-  {"file": "victory-museum", "w": 1600, "h": 1200, "caption": "Hall of Remembrance, Victory Museum", "alt": "White marble sculpture of a mother mourning a fallen soldier, under strands of lights and glass beads"},
-  {"file": "presentation", "w": 1152, "h": 864, "caption": "Class presentation: where do Muscovites spend the weekend?", "alt": "Standing beside a projected slide in Russian listing the park, the dacha and home, with a camera on a tripod recording"}
+  {"file": "red-square", "w": 1600, "h": 1202, "caption": "Red Square", "alt": "Selfie on wet cobblestones in Red Square, with St. Basil's Cathedral, the Spasskaya Tower and Lenin's Mausoleum behind", "de": ["Roter Platz", "Selfie auf dem nassen Pflaster des Roten Platzes, dahinter die Basilius-Kathedrale, der Spasski-Turm und das Lenin-Mausoleum"], "fr": ["La place Rouge", "Selfie sur les pavés mouillés de la place Rouge, avec la cathédrale Saint-Basile, la tour Spasskaïa et le mausolée de Lénine derrière"], "es": ["La Plaza Roja", "Selfie sobre los adoquines mojados de la Plaza Roja, con la catedral de San Basilio, la torre Spásskaya y el mausoleo de Lenin detrás"]},
+  {"file": "st-basils", "w": 1200, "h": 1600, "caption": "St. Basil's Cathedral", "alt": "Crouching on the painted lines of Red Square in aviator sunglasses, St. Basil's Cathedral behind", "de": ["Basilius-Kathedrale", "In der Hocke mit Pilotenbrille auf den Markierungen des Roten Platzes, dahinter die Basilius-Kathedrale"], "fr": ["La cathédrale Saint-Basile", "Accroupi en lunettes d'aviateur sur les lignes peintes de la place Rouge, la cathédrale Saint-Basile derrière"], "es": ["La catedral de San Basilio", "En cuclillas con gafas de aviador sobre las líneas pintadas de la Plaza Roja, con la catedral de San Basilio detrás"]},
+  {"file": "marigolds", "w": 1600, "h": 1200, "caption": "Marigolds by the State Historical Museum", "alt": "Orange marigolds in focus, with a Kremlin tower and the red State Historical Museum blurred behind", "de": ["Tagetes am Staatlichen Historischen Museum", "Orangefarbene Tagetes im Fokus, unscharf dahinter ein Kremlturm und das rote Staatliche Historische Museum"], "fr": ["Œillets d'Inde devant le Musée historique d'État", "Des œillets d'Inde orange au premier plan, une tour du Kremlin et le Musée historique d'État rouge flous derrière"], "es": ["Tagetes junto al Museo Estatal de Historia", "Tagetes naranjas enfocados, con una torre del Kremlin y el rojo Museo Estatal de Historia desenfocados detrás"]},
+  {"file": "bolshoi", "w": 1200, "h": 1600, "caption": "The Bolshoi Theatre", "alt": "Standing in the square in front of the white columns of the Bolshoi Theatre", "de": ["Das Bolschoi-Theater", "Auf dem Platz vor den weißen Säulen des Bolschoi-Theaters"], "fr": ["Le théâtre Bolchoï", "Debout sur la place devant les colonnes blanches du théâtre Bolchoï"], "es": ["El teatro Bolshói", "De pie en la plaza, ante las columnas blancas del teatro Bolshói"]},
+  {"file": "peter-the-great", "w": 1200, "h": 1600, "caption": "Peter the Great, on the Moskva", "alt": "The Peter the Great statue, a figure at the wheel of a ship on a tall column, dark against a cloudy sky", "de": ["Peter der Große an der Moskwa", "Das Denkmal Peters des Großen, eine Figur am Steuer eines Schiffs auf einer hohen Säule, dunkel vor bewölktem Himmel"], "fr": ["Pierre le Grand, sur la Moskova", "La statue de Pierre le Grand, une figure à la barre d'un navire sur une haute colonne, sombre sur un ciel nuageux"], "es": ["Pedro el Grande, en el Moscova", "La estatua de Pedro el Grande, una figura al timón de un barco sobre una alta columna, oscura contra un cielo nublado"]},
+  {"file": "red-chair", "w": 1200, "h": 1600, "caption": "A chair built for someone bigger", "alt": "Sitting on a giant red chair in a yellow floral shirt and orange sunglasses, feet well off the ground", "de": ["Ein Stuhl für jemand Größeren", "Auf einem riesigen roten Stuhl, in gelbem Blumenhemd und orangefarbener Sonnenbrille, die Füße weit über dem Boden"], "fr": ["Une chaise pour quelqu'un de plus grand", "Assis sur une chaise rouge géante, en chemise jaune à fleurs et lunettes de soleil orange, les pieds loin du sol"], "es": ["Una silla para alguien más grande", "Sentado en una silla roja gigante, con camisa amarilla de flores y gafas de sol naranjas, los pies lejos del suelo"]},
+  {"file": "painted-gallery", "w": 1200, "h": 1600, "caption": "Inside St. Basil's", "alt": "Sitting at the top of worn stone steps under a vaulted ceiling painted with flowers", "de": ["In der Basilius-Kathedrale", "Oben auf abgetretenen Steinstufen, unter einem mit Blumen bemalten Gewölbe"], "fr": ["À l'intérieur de Saint-Basile", "Assis en haut de marches de pierre usées, sous une voûte peinte de fleurs"], "es": ["Dentro de San Basilio", "Sentado en lo alto de unos escalones de piedra gastados, bajo una bóveda pintada con flores"]},
+  {"file": "vintage-car", "w": 1200, "h": 1600, "caption": "Vintage car, painted Kremlin", "alt": "Laughing with one hand on the door of a black vintage car, in front of a mural of the Kremlin", "de": ["Oldtimer, gemalter Kreml", "Lachend mit einer Hand an der Tür eines schwarzen Oldtimers, vor einem Wandbild des Kremls"], "fr": ["Voiture ancienne, Kremlin peint", "En train de rire, une main sur la portière d'une voiture ancienne noire, devant une fresque du Kremlin"], "es": ["Coche antiguo, Kremlin pintado", "Riendo, con una mano en la puerta de un coche antiguo negro, ante un mural del Kremlin"]},
+  {"file": "mushroom", "w": 1200, "h": 1600, "caption": "A very large mushroom", "alt": "Holding up a wild mushroom wider than a hand, in the woods", "de": ["Ein sehr großer Pilz", "Ein Waldpilz, breiter als eine Hand, in die Kamera gehalten"], "fr": ["Un très gros champignon", "Un champignon sauvage plus large qu'une main, brandi dans les bois"], "es": ["Una seta muy grande", "Una seta silvestre más ancha que una mano, sostenida en alto en el bosque"]},
+  {"file": "pine-forest", "w": 1600, "h": 1200, "caption": "Morning in a Pine Forest, Ivan Shishkin", "alt": "Shishkin's painting of a bear and three cubs climbing a fallen pine, in a carved gilt frame", "de": ["Morgen in einem Kiefernwald, Iwan Schischkin", "Schischkins Gemälde einer Bärin mit drei Jungen auf einer umgestürzten Kiefer, in einem geschnitzten Goldrahmen"], "fr": ["Un matin dans une forêt de pins, Ivan Chichkine", "Le tableau de Chichkine : une ourse et trois oursons sur un pin tombé, dans un cadre doré sculpté"], "es": ["Mañana en un bosque de pinos, Iván Shishkin", "El cuadro de Shishkin de una osa y tres oseznos sobre un pino caído, en un marco dorado tallado"]},
+  {"file": "victory-museum", "w": 1600, "h": 1200, "caption": "Hall of Remembrance, Victory Museum", "alt": "White marble sculpture of a mother mourning a fallen soldier, under strands of lights and glass beads", "de": ["Halle des Gedenkens, Siegesmuseum", "Weiße Marmorskulptur einer Mutter, die um einen gefallenen Soldaten trauert, unter Lichterketten und Glasperlen"], "fr": ["Salle du Souvenir, musée de la Victoire", "Sculpture en marbre blanc d'une mère pleurant un soldat tombé, sous des fils de lumières et de perles de verre"], "es": ["Sala de la Memoria, Museo de la Victoria", "Escultura de mármol blanco de una madre que llora a un soldado caído, bajo hileras de luces y cuentas de vidrio"]},
+  {"file": "presentation", "w": 1152, "h": 864, "caption": "Class presentation: where do Muscovites spend the weekend?", "alt": "Standing beside a projected slide in Russian listing the park, the dacha and home, with a camera on a tripod recording", "de": ["Referat im Kurs: Wo verbringen Moskauer das Wochenende?", "Neben einer projizierten russischen Folie mit den Antworten Park, Datscha und Zuhause, davor eine Kamera auf einem Stativ"], "fr": ["Exposé en classe : où les Moscovites passent-ils le week-end ?", "Debout près d'une diapositive en russe qui cite le parc, la datcha et la maison, une caméra sur trépied devant"], "es": ["Presentación en clase: ¿dónde pasan los moscovitas el fin de semana?", "De pie junto a una diapositiva en ruso que enumera el parque, la dacha y la casa, con una cámara en un trípode delante"]}
 ];
 
 (function () {
@@ -31,20 +32,30 @@ window.NSLIY_PHOTOS = [
   document.head.appendChild(document.createElement('style')).textContent = css;
 
   var photos = window.NSLIY_PHOTOS, dlg, img, cap, at = 0;
+  function T(key, def) { return (window.ddsI18n && window.ddsI18n.t(key)) || def; }
+  function words(p) { return p[window.ddsI18n && window.ddsI18n.lang] || [p.caption, p.alt]; }
+  function relabel() {
+    document.querySelectorAll('[data-photo]').forEach(function (fig) {
+      var w = words(photos[fig.dataset.photo]);
+      fig.querySelector('img').alt = w[1];
+      fig.querySelector('figcaption').textContent = w[0];
+    });
+  }
+  document.addEventListener('DOMContentLoaded', relabel);
+  window.addEventListener('ddslangchange', relabel);
   function show(i) {
     at = (i + photos.length) % photos.length;
     var p = photos[at];
     img.src = 'assets/nsliy/' + p.file + '.jpg';
-    img.alt = p.alt;
-    cap.textContent = p.caption + ' · ' + (at + 1) + ' / ' + photos.length;
+    img.alt = words(p)[1];
+    cap.textContent = words(p)[0] + ' · ' + (at + 1) + ' / ' + photos.length;
   }
   function build() {
     dlg = document.createElement('dialog');
     dlg.className = 'pv';
-    dlg.setAttribute('aria-label', 'Photo viewer');
-    dlg.innerHTML = '<img alt=""><div class="pv-bar"><button type="button" aria-label="Previous photo">←</button>'
-      + '<p class="pv-cap" aria-live="polite"></p><button type="button" aria-label="Next photo">→</button>'
-      + '<button type="button" aria-label="Close">✕</button></div>';
+    dlg.innerHTML = '<img alt=""><div class="pv-bar"><button type="button">←</button>'
+      + '<p class="pv-cap" aria-live="polite"></p><button type="button">→</button>'
+      + '<button type="button">✕</button></div>';
     img = dlg.querySelector('img'); cap = dlg.querySelector('.pv-cap');
     var b = dlg.querySelectorAll('button');
     b[0].addEventListener('click', function () { show(at - 1); });
@@ -62,6 +73,7 @@ window.NSLIY_PHOTOS = [
   /* a figure with a button that opens the viewer at photo i */
   window.nsliyFigure = function (i) {
     var p = photos[i], fig = document.createElement('figure');
+    fig.dataset.photo = i;
     fig.style.setProperty('--r', (p.w / p.h).toFixed(4));
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'photo-btn';
@@ -71,6 +83,10 @@ window.NSLIY_PHOTOS = [
     btn.appendChild(im);
     btn.addEventListener('click', function () {
       if (!dlg) build();
+      dlg.setAttribute('aria-label', T('pv.label', 'Photo viewer'));
+      [T('pv.prev', 'Previous photo'), T('pv.next', 'Next photo'), T('pv.close', 'Close')].forEach(function (l, n) {
+        dlg.querySelectorAll('button')[n].setAttribute('aria-label', l);
+      });
       show(i); dlg.showModal();
       document.documentElement.style.overflow = 'hidden';
     });

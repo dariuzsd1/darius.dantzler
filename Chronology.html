@@ -122,15 +122,15 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
 
   <div class="container wip-main">
     <div>
-      <h1>The story so far is still being written</h1>
-      <p class="dek">This page went up before it was ready, so I took it down rather than show you notes I left for myself. One chapter is back, with its photographs: <a class="inl" href="#moscow">Moscow, 2019</a>. The rest return when they read like something worth your time.</p>
+      <h1 data-i18n="wip.title">The story so far is still being written</h1>
+      <p class="dek" data-i18n="wip.dek" data-i18n-html>This page went up before it was ready, so I took it down rather than show you notes I left for myself. One chapter is back, with its photographs: <a class="inl" href="#moscow">Moscow, 2019</a>. The rest return when they read like something worth your time.</p>
 
       <div class="waiting">
-        <div class="waiting-t">What it is waiting on</div>
+        <div class="waiting-t" data-i18n="wip.waiting">What it is waiting on</div>
         <ul>
-          <li><span>→</span><span>The opening chapter, on where this all started</span></li>
-          <li><span>→</span><span>The closing chapter, on where it is heading</span></li>
-          <li><span>→</span><span>Photographs for the other chapters, because a timeline told in captions is not a timeline</span></li>
+          <li><span>→</span><span data-i18n="wip.w1">The opening chapter, on where this all started</span></li>
+          <li><span>→</span><span data-i18n="wip.w2">The closing chapter, on where it is heading</span></li>
+          <li><span>→</span><span data-i18n="wip.w3">Photographs for the other chapters, because a timeline told in captions is not a timeline</span></li>
         </ul>
       </div>
 
@@ -205,9 +205,9 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
 
   <section class="chapter container" id="moscow" aria-labelledby="moscow-t">
     <span class="c-year">2019</span>
-    <h2 class="c-title" id="moscow-t">A summer in Russian</h2>
-    <div class="c-place">NSLI for Youth · Moscow, Russia</div>
-    <p class="c-body">Roughly six weeks of Russian immersion in Moscow, on a U.S. Department of State scholarship. The photos start in Red Square and end with a class presentation on where Muscovites spend their weekends: the park, the dacha, or home.</p>
+    <h2 class="c-title" id="moscow-t" data-i18n="msk.t">A summer in Russian</h2>
+    <div class="c-place" data-i18n="msk.place">NSLI for Youth · Moscow, Russia</div>
+    <p class="c-body" data-i18n="msk.b">Roughly six weeks of Russian immersion in Moscow, on a U.S. Department of State scholarship. The photos start in Red Square and end with a class presentation on where Muscovites spend their weekends: the park, the dacha, or home.</p>
     <div class="strip" id="strip" role="group" aria-label="Photos from Moscow, 2019"></div>
     <div class="strip-ctrls">
       <button class="strip-btn" id="stripPrev" type="button" aria-label="Scroll photos back">←</button>
@@ -231,6 +231,10 @@ h1{font-family:var(--dds-font-serif);font-weight:600;letter-spacing:-.02em;line-
   strip.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   update();
+  const labels=[[strip,'msk.strip'],[prev,'msk.prev'],[next,'msk.next']].map(([el,k])=>[el,k,el.getAttribute('aria-label')]);
+  const relabel=()=>labels.forEach(([el,k,en])=>el.setAttribute('aria-label',(window.ddsI18n&&window.ddsI18n.t(k))||en));
+  document.addEventListener('DOMContentLoaded',relabel);
+  window.addEventListener('ddslangchange',relabel);
 })();
 </script>
 
