@@ -155,7 +155,7 @@ a:hover{color:var(--dds-color-ink)}
 
 /* ================= DATA =================
    { id, brand(hoist color), status, start, end, institution, program, logo, medallion, gallery, intro, paper, sections:[{h,items:[]}] }
-   paper: { file (in assets/papers), title, cite (title in APA sentence case), year, kind, thesis (labels it a bachelor's thesis), edited (shows the 2026 edit note) } builds the PDF link and an APA citation.
+   paper: { file (in assets/papers), title, cite (title in APA sentence case), year, kind, thesis (labels it a bachelor's thesis), edited (shows the 2026 edit note), v (bump when the PDF is replaced; /assets is cached for a week) } builds the PDF link and an APA citation.
    Wrap impressive figures in [[ ]] to highlight them. */
 const education = [
   { id:"ed1", brand:"#14315f", status:"Complete", start:"2025", end:"2026",
@@ -183,7 +183,7 @@ const education = [
     institution:"University of Maryland Global Campus", program:"B.S. Political Science & Business Law",
     logo:"assets/edu/umgc-wordmark-t.png", medallion:"assets/edu/umgc-seal.png", gallery:"umgc", galleryReady:true,
     intro:"An in-person degree in Stuttgart, Germany, focused on international relations, defense policy, and space law. Graduated with a [[3.24 GPA]].",
-    paper:{ file:"militarization-and-weaponization-of-outer-space.pdf", year:"2023", kind:"Bachelor\u2019s thesis, University of Maryland Global Campus", thesis:true, edited:true,
+    paper:{ file:"militarization-and-weaponization-of-outer-space.pdf", year:"2023", kind:"Bachelor\u2019s thesis, University of Maryland Global Campus", thesis:true, edited:true, v:2,
       title:"The Militarization and Weaponization of Outer Space and How It Will Affect International Relations",
       cite:"The militarization and weaponization of outer space and how it will affect international relations" },
     sections:[
@@ -231,8 +231,8 @@ function paperCard(p){
   const kind=p.thesis ? ['ed.thesis','Bachelor\u2019s thesis'] : ['ed.paper','Research paper'];
   return '<div class="paper"><div class="paper-k"><span data-i18n="'+kind[0]+'">'+T(kind[0],kind[1])+'</span> · '+p.year+'</div>'+
     '<div class="paper-t">'+esc(p.title)+'</div>'+
-    '<a class="gallery-btn" href="assets/papers/'+p.file+'" target="_blank" rel="noopener"><span data-i18n="ed.readpdf">'+T('ed.readpdf','Read the PDF')+'</span></a>'+
-    (p.edited ? '<p class="paper-note" data-i18n="ed.edited">'+T('ed.edited','Edited in 2026: added one missing source and replaced four library links with public ones.')+'</p>' : '')+
+    '<a class="gallery-btn" href="assets/papers/'+p.file+(p.v?'?v='+p.v:'')+'" target="_blank" rel="noopener"><span data-i18n="ed.readpdf">'+T('ed.readpdf','Read the PDF')+'</span></a>'+
+    (p.edited ? '<p class="paper-note" data-i18n="ed.edited">'+T('ed.edited','Edited in 2026: added one missing source, corrected typos and replaced four library links with public ones.')+'</p>' : '')+
     '<div class="paper-cite"><div class="paper-k" data-i18n="ed.cite">'+T('ed.cite','Cite this paper (APA)')+'</div>'+
     '<p class="cite-text">Dantzler, D. C. ('+p.year+'). <em>'+esc(p.cite)+'</em> ['+esc(p.kind)+']. '+url+'</p></div>'+
     '<button class="gallery-btn copy-cite" type="button"><span aria-live="polite" data-i18n="ed.copycite">'+T('ed.copycite','Copy citation')+'</span></button></div>';
