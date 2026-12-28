@@ -68,7 +68,7 @@ window.PROJECTS = [
         caption: "The live map: filter by state or site type, then click a site or pipeline for its details. Methane figures are demo estimates, not measurements." }
     ],
     title: "Air Quality App",
-    subtitle: "An interactive, map-based emissions intelligence platform visualizing industrial methane and CO\u2082 sources across Baden-W\u00FCrttemberg, Germany.",
+    subtitle: "An interactive, map-based emissions intelligence platform visualizing industrial methane and CO\u2082 sources across Germany.",
     role: "Developer",
     dates: "Since May 2026",
     year: 2026.5,
@@ -79,9 +79,8 @@ window.PROJECTS = [
     approach: "Built a React and Leaflet frontend backed by a FastAPI service, with three-layer geographic validation and a fallback embedded dataset for offline resilience.",
     tools: ["React", "Leaflet", "FastAPI", "PostGIS", "REST"],
     highlights: [
-      "Deployed static build: 304 KB JS (94 KB gzipped)",
       "5 documented REST endpoints with auto-generated API docs",
-      "30 seeded facilities using PostGIS for spatial queries"
+      "44 facilities across all 16 German states, with PostGIS for spatial queries"
     ],
     links: [
       { label: "Live demo", url: "https://dariuzsd1.github.io/AirmoTest/" }
