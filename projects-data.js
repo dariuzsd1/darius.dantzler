@@ -62,6 +62,11 @@ window.PROJECTS = [
   },
   {
     id: "air-quality-app",
+    shots: [
+      { src: "assets/projects/air-map.jpg",
+        alt: "AIRMO dashboard: a dark map of Germany with industrial sites and gas pipelines marked, a site type filter, and a ranked list of top methane emitters.",
+        caption: "The live map: filter by state or site type, then click a site or pipeline for its details. Methane figures are demo estimates, not measurements." }
+    ],
     title: "Air Quality App",
     subtitle: "An interactive, map-based emissions intelligence platform visualizing industrial methane and CO\u2082 sources across Baden-W\u00FCrttemberg, Germany.",
     role: "Developer",
