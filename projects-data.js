@@ -18,6 +18,8 @@
      status:    "in-progress" | "shipped" | "concept"
      hero:      true on the ONE flagship project (rendered larger)
      image:     "placeholder.jpg" -> a generated placeholder is used
+     shots:     optional array of { src, alt, caption }, 1600x1000 JPEGs in
+                assets/projects. Replaces the generated placeholder on the sub-page
      problem:   short paragraph: the gap it addressed
      approach:  paragraph (or \n-split lines): what was actually done
      tools:     array of tag strings (tools + skills)
@@ -30,6 +32,14 @@
 window.PROJECTS = [
   {
     id: "t1d-supply-hub",
+    shots: [
+      { src: "assets/projects/t1d-home.jpg",
+        alt: "T1D Hub home screen: one supply needs attention, with a reorder button and upcoming dates.",
+        caption: "The home screen: what is running low, when insurance allows the refill, and what comes next. Real app, made-up data." },
+      { src: "assets/projects/t1d-sites.jpg",
+        alt: "T1D Hub rotation map: a body outline with recently used sites highlighted and the next site suggested.",
+        caption: "The rotation map suggests the next pump or injection site, so each spot gets time to rest. Real app, made-up data." }
+    ],
     title: "T1D Supply Hub",
     subtitle: "Supply logistics and inventory management for people with Type 1 Diabetes, tracking refill eligibility and site rotation, not glucose or dosing.",
     role: "Solo developer: product, design, and engineering",
@@ -74,6 +84,11 @@ window.PROJECTS = [
   },
   {
     id: "intern-reimbursement-tracker",
+    shots: [
+      { src: "assets/projects/esh-review.jpg",
+        alt: "EuroSpaceHub review screen: a queue of expense requests beside one request with its receipt and approve and reject buttons.",
+        caption: "The treasurer\u2019s review queue, with the receipt next to the decision. Real app, made-up people and amounts. The live site needs a EuroSpaceHub account." }
+    ],
     title: "Intern Reimbursement Tracker",
     subtitle: "An internal reimbursement and stipend management app for European Space Hub\u2019s ~30 students, with role-based access for interns, a treasurer, and a boss.",
     role: "Treasurer and product owner",

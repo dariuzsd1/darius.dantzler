@@ -81,7 +81,17 @@ a:hover{color:var(--dds-color-ink)}
 .tl-card{position:relative;display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--dds-color-bone);border:1px solid rgba(20,20,20,.7);border-radius:14px;padding:20px 22px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 26px rgba(20,20,20,.08);transition:transform .18s,box-shadow .18s}
 .tl-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--st-color,rgba(20,20,20,.3))}
 .tl-card:hover{transform:translateX(3px);box-shadow:0 14px 30px rgba(20,20,20,.14)}
-.tl-card:focus-visible{outline:none;box-shadow:0 0 0 2px var(--dds-color-ink),0 0 0 5px rgba(242,194,48,.5)}
+.tl-card:has(.tl-open:focus-visible){box-shadow:0 0 0 2px var(--dds-color-ink),0 0 0 5px rgba(242,194,48,.5)}
+/* the title link covers the whole card; the live button sits above it */
+.tl-open{color:inherit}
+.tl-open:hover{color:inherit}
+.tl-open:focus-visible{outline:none}
+.tl-open::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tl-live{position:relative;z-index:1;margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px;border-radius:999px;background:var(--dds-color-accent);color:#141414;border:1px solid #141414;font-family:var(--dds-font-mono);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.tl-live:hover{color:#141414;transform:translateY(-1px);box-shadow:0 6px 14px rgba(20,20,20,.2)}
+.tl-live:focus-visible{outline:2px solid var(--dds-color-accent);outline-offset:3px}
+.tl-live svg{width:13px;height:13px}
+@media (max-width:560px){.tl-live{margin-left:0}}
 .tl-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:11px}
 .tl-dates{font-family:var(--dds-font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:rgba(20,20,20,.55)}
 .tl-status{white-space:nowrap;font-family:var(--dds-font-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;border:1px solid var(--st-color,rgba(20,20,20,.4));color:var(--st-ink,var(--dds-color-ink));background:var(--st-bg,transparent)}
@@ -113,7 +123,7 @@ a:hover{color:var(--dds-color-ink)}
   .tl-item.is-hero .tl-card{padding:24px 22px}
 }
 @media(max-width:860px){.navlinks{display:none}}
-@media (prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.tl-card,.tl-live{transition:none}.tl-card:hover,.tl-live:hover{transform:none}}
 
 .pr-foot{border-top:1px solid rgba(20,20,20,.15);margin-top:36px}
 .pr-foot .inner{max-width:1120px;margin:0 auto;padding:34px 24px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--dds-font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:rgba(20,20,20,.55)}
@@ -177,20 +187,20 @@ items.forEach(p=>{
   item.className = 'tl-item' + (p.hero ? ' is-hero' : '');
   item.style.setProperty('--st-color', color);
 
-  const card = document.createElement('a');
+  const card = document.createElement('div');
   card.className = 'tl-card';
-  card.href = 'Project.html?id=' + encodeURIComponent(p.id);
-  card.setAttribute('aria-label', 'Read more about ' + p.title);
+  const live = (p.links || []).find(l => l && l.url);
 
   card.innerHTML =
     (p.hero ? '<span class="tl-flag" data-i18n="pr.featured">'+T('pr.featured','Featured project')+'</span>' : '') +
     '<div class="tl-meta">' +
       '<span class="tl-dates">' + esc(p.dates || '') + '</span>' +
       '<span class="tl-status" data-i18n="pr.status.'+p.status+'">' + esc(T('pr.status.'+p.status, STATUS[p.status] || p.status || '')) + '</span>' +
+      (live ? '<a class="tl-live" href="' + esc(live.url) + '" target="_blank" rel="noopener noreferrer" aria-describedby="t-' + esc(p.id) + '"><span data-i18n="pr.live">' + T('pr.live','Visit live site') + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' : '') +
     '</div>' +
-    '<div class="tl-title">' + esc(p.title) + '</div>' +
+    '<div class="tl-title"><a class="tl-open" id="t-' + esc(p.id) + '" href="Project.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a></div>' +
     (p.subtitle ? '<p class="tl-sub">' + esc(p.subtitle) + '</p>' : '') +
-    '<span class="tl-more"><span data-i18n="pr.readmore">'+T('pr.readmore','Read more')+'</span>' +
+    '<span class="tl-more" aria-hidden="true"><span data-i18n="pr.readmore">'+T('pr.readmore','Read more')+'</span>' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
     '</span>';
 
